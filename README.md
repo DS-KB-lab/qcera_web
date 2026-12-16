@@ -42,7 +42,7 @@
 
 - 页面是 `devices/index.html`，文字直接写在页面里（中文为内容，英文在 `data-en`）。页面上的交互（影片章节跳转、短视频进入屏幕才播放、点图看大图）在 `site.js` 的 `renderDevices()`。
 - 图片在 `assets/img/neuroboost/`：`neuroboost-device.webp`、`neuroboost-design.webp` 来自 Neuroboost 产品介绍页；其余（`poster`、`chip`、`exploded`、`workflow`、`t1`、`t2`、`seg`）是从产品影片里截的画面。
-- 视频在 `assets/video/`：`neuroboost-film.mp4` 是产品影片（原片 1080p、97 MB，压成 1280×720、H.264 约 1.8 Mbps，约 25 MB）；`neuroboost-software.mp4`、`neuroboost-hardware.mp4`、`neuroboost-device.mp4` 是软件演示、硬件概念动画和实机短片。换影片时保持 H.264 + AAC 的 mp4，单个文件尽量控制在 30 MB 以内（GitHub 单文件上限 100 MB）。
+- 视频在 `assets/video/`：`neuroboost-film.mp4` 是产品影片（原片 1080p、97 MB，压成 1280×720、H.264 约 1.8 Mbps，约 25 MB）；`neuroboost-software.mp4` 是软件演示短片。换影片时保持 H.264 + AAC 的 mp4，单个文件尽量控制在 30 MB 以内（GitHub 单文件上限 100 MB）。
 - 影片章节的时间点写在页面的 `data-seek`（秒），换影片后要一起核对。
 - 页面上的验证数字（PSNR、SSIM、Dice）都来自影片里的内部测试画面；页面底部保留了“产品概念与研发阶段、不代表注册或临床验证、暂不用于诊断”的说明，产品拿到注册证或有正式临床数据前不要删。
 
