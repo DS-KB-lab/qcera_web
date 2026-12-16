@@ -252,6 +252,50 @@ window.QCERA = {
         platform: "Web version: play with a keyboard in a desktop browser, or with the touch joystick on phones and tablets. No download needed.",
         note: "This is the browser test build and it’s still being updated. The images above are concept art. The game is in Simplified Chinese."
       }
+    },
+    {
+      id: "canghai", play: "games/canghai/", logo: "assets/img/games/canghai/logo.webp",
+      poster: "assets/img/games/canghai/shot-01-s.webp",
+      facts: [["36", "块田：从 5 块免费荒地开始，一块块开满", "Fields: start with 5 free plots of wasteland and open them up one by one"], ["6", "种无人机：播种、浇水、施肥、治虫、驱鸟、采收", "Drones: sowing, watering, fertilising, pest control, bird scaring and harvesting"], ["2", "个时代：2026 年的山谷农场，2126 年的海上避难所", "Eras: a valley farm in 2026 and a sea refuge in 2126"]],
+      shots: [
+        ["shot-01", "云岫农场：山谷里的农舍、种子铺和山村粮站", "Yunxiu Farm: the farmhouse, the seed shop and the village granary in the valley"],
+        ["shot-02", "亲手收割：开垦、播种、浇水，等着麦子熟", "Harvest by hand: till, sow, water and wait for the wheat to ripen"],
+        ["shot-03", "百年后的海：拧动怀表，山谷成了 2126 年的大海", "The sea a century on: turn the watch and the valley becomes the sea of 2126"],
+        ["shot-04", "科技工坊：用星元买无人机和种子培育仪", "The tech workshop: spend star credits on drones and the seed incubator"],
+        ["shot-05", "选购无人机：六种无人机各管一样活", "Choosing drones: six kinds, each with its own job"],
+        ["shot-06", "潜艇海钓：在珊瑚外湾抛竿", "Fishing by submarine: cast a line in the outer coral bay"],
+        ["shot-07", "全田自动化：三十六块田交给无人机", "Full automation: thirty-six fields handed over to the drones"]
+      ],
+      zh: {
+        name: "沧海桑田", kind: "模拟经营 · 种田", tagline: "今日桑田，百年沧海",
+        desc: "翻地时，你捡到一只旧怀表；拧动表冠，山谷里竟有了潮声。《沧海桑田》是一款单机种田经营游戏：在 2026 年的云岫农场开垦、播种、浇水、捉虫、赶鸟，把收成卖成现钱；再去百年后的未来码头卖粮换星元，在科技工坊买下六种无人机和种子培育仪，一步步实现三十六块田的全田自动化。闲下来，还能坐潜艇出海钓鱼。",
+        genres: ["种田经营", "双时代穿越", "无人机自动化", "潜艇海钓", "绘本风"],
+        rules: ["点一下游戏画面开启声音。", "点一块荒地，选择「开垦新田」，前 5 块免费。", "播种、浇水、捉虫、赶鸟，收成拿到山村粮站卖成现钱，继续开新田。", "用「时空怀表」去 2126 年，在码头卖粮换星元，到科技工坊买无人机。", "进度自动保存在本机浏览器；换设备或清理浏览数据前，在「设置 → 导出农场存档」里备份。"],
+        features: [
+          ["一只怀表，两个时代", "拧动表冠，在 2026 年的山谷农场和 2126 年的海上避难所之间往返。"],
+          ["今天种田，百年后卖粮", "在山村粮站卖粮得现钱开新田，在未来码头卖粮得星元买科技。"],
+          ["六种无人机，各管一样活", "播种、浇水、施肥、治虫、驱鸟、采收，随农场成长逐个解锁，直到三十六块田全部自动化。"],
+          ["种子培育仪", "投进普通种子，领回长得更快、收得更多的优质种子。"],
+          ["潜艇出海，潮汐海钓", "在珊瑚外湾抛竿钓鱼，也钓上来几件来历可疑的未来藏品。"]
+        ],
+        platform: "网页版：用浏览器打开就能玩，无需下载安装，推荐用电脑浏览器。",
+        note: "完全免费，没有内购，没有广告；存档保存在你自己的浏览器里。游戏为简体中文。"
+      },
+      en: {
+        name: "Canghai Sangtian", kind: "Simulation · farming", tagline: "Fields today, sea in a hundred years",
+        desc: "While turning the soil you find an old pocket watch. Wind its crown and the valley fills with the sound of the tide. Canghai Sangtian is a single-player farming sim: till, sow, water, catch pests and chase off birds on Yunxiu Farm in 2026 and sell the harvest for cash. Then sell grain at the dock a century later for star credits, buy six kinds of drones and a seed incubator at the tech workshop, and automate all thirty-six fields step by step. When things are quiet, take a submarine out to sea and go fishing.",
+        genres: ["Farming sim", "Two eras", "Drone automation", "Submarine fishing", "Storybook art"],
+        rules: ["Tap the game once to turn on sound.", "Tap a plot of wasteland and choose to clear it. The first 5 are free.", "Sow, water, catch pests and scare off birds, then sell the harvest at the village granary for cash and open more fields.", "Use the time-travel watch to reach 2126, sell grain at the dock for star credits and buy drones at the tech workshop.", "Progress is saved in your own browser. Before switching devices or clearing browsing data, back it up under Settings → Export farm save."],
+        features: [
+          ["One watch, two eras", "Wind the crown to travel between a valley farm in 2026 and a sea refuge in 2126."],
+          ["Grow today, sell a century later", "Sell grain at the village granary for cash to open new fields, or at the future dock for star credits to buy technology."],
+          ["Six drones, six jobs", "Sowing, watering, fertilising, pest control, bird scaring and harvesting unlock as the farm grows, until all thirty-six fields run themselves."],
+          ["Seed incubator", "Put in ordinary seeds and get back better ones that grow faster and yield more."],
+          ["Fishing by submarine", "Cast a line in the outer coral bay and reel in fish, along with a few future curios of doubtful origin."]
+        ],
+        platform: "Web version: opens in the browser with nothing to install. A desktop browser is recommended.",
+        note: "Completely free, with no in-app purchases and no ads. Saves stay in your own browser. The game is in Simplified Chinese."
+      }
     }
   ],
 

@@ -52,6 +52,7 @@
 - 游戏本体放在 `games/<游戏名>/`，是 Cocos Creator 导出的 web-mobile 版本，打开这个目录的 `index.html` 就能玩。截图和标题图放在 `assets/img/games/<游戏名>/`。
 - 更新《喵喵收纳馆》：用 one game 项目的正式版导出（`RELEASE=1`：爱心粮仓显示筹备中，猫友簿和金爪杯关闭，去掉试玩用的测试入口）整个替换 `games/miaomiao/`，不要只替换部分文件。换了新版本后，记得一起核对 `data.js` 里的介绍、数字亮点和截图。
 - 更新《链子幸存者》：`games/chain-survivor/` 是 GitHub 仓库 `ChuangqiLee/chain-survivor` 里 `release/web/` 的整份拷贝（不是 Cocos 导出，入口同样是 `index.html`），去掉了本地试玩用的 `开始试玩.bat`、`开始试玩.command` 和 `试玩说明.txt`。新版本推上那个仓库的 `main` 后，用新的 `release/web/` 整个替换这个文件夹，同样去掉这三个文件。目前上线的是 e836b23（2026-11-11）的浏览器测试版，已有开始界面、选角色、选单人/双人和场景地面；页面上的图片用的是该仓库 `docs/readme/` 里的概念美术，说明里也写了“测试版”；换上正式版后，请改用游戏截图，并更新 `data.js` 里的说明。
+- 《沧海桑田》：`games/canghai/` 由离线版的「开始游戏.html」转成网页版（2026-12-16 版本）。离线版把图片和音效都以 base64 塞在 `window.canghaiOffline.media` 里（约 59 MB）；转换脚本 `tools/canghai_web.py` 把它们拆成单独文件，PNG 转 WebP、WAV 转 AAC（.m4a），映射表改成文件路径，合计约 9 MB。更新时用新的离线版重新运行：`python3 tools/canghai_web.py <离线版的开始游戏.html> games/canghai`（先删掉旧的 `games/canghai/`；需要 macOS 的 `afconvert` 和 Pillow）。页面图片在 `assets/img/games/canghai/`，来自宣发物料里的竖版实机截图和 Logo。游戏在 http 下会尝试注册 `./sw.js`，网页版没有这个文件，控制台会有一条报错，不影响游玩。
 - 电脑上点「开始试玩」会在页面里的手机框中打开游戏；手机上会直接进入全屏游戏页。
 
 ## 品牌动效
