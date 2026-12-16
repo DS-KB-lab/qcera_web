@@ -840,6 +840,54 @@
   }
 
   /* ------------------------------------------------------------------
+     Page: devices — product film chapters, looping clips, image lightbox
+     ------------------------------------------------------------------ */
+  function renderDevices() {
+    var video = $('#nb-video');
+    var chapters = $$('[data-seek]');
+    if (video && chapters.length) {
+      chapters.forEach(function (b) {
+        b.addEventListener('click', function () {
+          video.currentTime = +b.getAttribute('data-seek');
+          var p = video.play();
+          if (p && p.catch) p.catch(function () { /* playback blocked */ });
+        });
+      });
+      video.addEventListener('timeupdate', function () {
+        var now = video.currentTime, on = null;
+        chapters.forEach(function (b) { if (now >= +b.getAttribute('data-seek') - 0.25) on = b; });
+        chapters.forEach(function (b) { b.classList.toggle('is-on', b === on); });
+      });
+    }
+    // short muted clips play only while they are on screen
+    var clips = $$('video[data-autoplay]');
+    if (clips.length && 'IntersectionObserver' in window && !reduced) {
+      var vio = new IntersectionObserver(function (ens) {
+        ens.forEach(function (en) {
+          var v = en.target;
+          if (en.isIntersecting) {
+            v.preload = 'auto';
+            var p = v.play();
+            if (p && p.catch) p.catch(function () { /* playback blocked */ });
+          } else v.pause();
+        });
+      }, { threshold: 0.35 });
+      clips.forEach(function (v) { vio.observe(v); });
+    } else {
+      clips.forEach(function (v) { v.controls = true; v.preload = 'metadata'; });
+    }
+    var shots = $$('[data-lb]');
+    shots.forEach(function (b) {
+      b.addEventListener('click', function () {
+        lightbox(shots.map(function (s) {
+          var img = $('img', s);
+          return { img: img.getAttribute('src').replace(/^(\.\.\/)+/, ''), caption: img.alt };
+        }), shots.indexOf(b));
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------
      Boot
      ------------------------------------------------------------------ */
   fillStats();
@@ -850,6 +898,7 @@
   if (page === 'hospitals') renderHospitals();
   if (page === 'partners') renderPartners();
   if (page === 'games') renderGames();
+  if (page === 'devices') renderDevices();
   setupCopy();
   var saved = 'zh';
   try { saved = localStorage.getItem('qcera-lang') || 'zh'; } catch (e) { /* private mode */ }

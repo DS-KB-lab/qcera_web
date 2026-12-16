@@ -9,10 +9,10 @@ window.QCERA = {
     {
       id: "bioinformatics", fig: true, img: "pdf_images/p2_12_1712x648.jpeg",
       gallery: ["pdf_images/p2_11_894x608.jpeg", "pdf_images/p2_23_620x473.png"],
-      zh: { name: "生信平台", subtitle: "Bioinformatics Platform", desc: "整合多个国际临床数据库资源，覆盖单细胞测序与空间多组学分析全流程。",
-        tags: ["UKB", "GBD", "CHARLS", "NHANES", "单细胞测序", "空间代谢组", "空间转录组", "空间蛋白组"] },
-      en: { name: "Bioinformatics", subtitle: "Bioinformatics Platform", desc: "Integrating international clinical databases with full-pipeline single-cell sequencing and spatial multi-omics analysis.",
-        tags: ["UKB", "GBD", "CHARLS", "NHANES", "Single-cell Seq", "Spatial Metabolomics", "Spatial Transcriptomics", "Spatial Proteomics"] }
+      zh: { name: "生信平台", subtitle: "Bioinformatics Platform", desc: "按客户方案开展单细胞测序与空间多组学检测，并完成相应的数据分析。",
+        tags: ["单细胞测序", "空间代谢组", "空间转录组", "空间蛋白组"] },
+      en: { name: "Bioinformatics", subtitle: "Bioinformatics Platform", desc: "Single-cell sequencing and spatial multi-omics run to the client’s protocol, with the matching data analysis.",
+        tags: ["Single-cell Seq", "Spatial Metabolomics", "Spatial Transcriptomics", "Spatial Proteomics"] }
     },
     {
       id: "cell", img: "pdf_images/p2_16_872x627.jpeg",
@@ -25,9 +25,9 @@ window.QCERA = {
     {
       id: "mechanism", img: "pdf_images/p3_9_828x468.jpeg",
       gallery: ["pdf_images/p3_2_299x368.jpeg", "pdf_images/p3_5_382x321.jpeg", "pdf_images/p3_4_357x327.jpeg", "pdf_images/p3_3_222x170.jpeg", "pdf_images/p3_8_540x300.jpeg", "pdf_images/p3_6_280x242.jpeg", "pdf_images/p3_7_562x292.jpeg"],
-      zh: { name: "机制平台", subtitle: "Mechanism Research Platform", desc: "聚焦蛋白质翻译后修饰、程序性细胞死亡、肿瘤免疫微环境及类器官芯片等前沿研究方向。",
+      zh: { name: "机制平台", subtitle: "Mechanism Research Platform", desc: "可按客户方案开展蛋白质翻译后修饰、程序性细胞死亡、肿瘤免疫微环境、类器官芯片等相关实验检测。",
         tags: ["翻译后修饰", "乳酸化 / 棕榈酰化", "铁死亡 / 双硫死亡", "肿瘤免疫微环境", "类器官芯片", "相分离", "糖酵解", "细胞衰老"] },
-      en: { name: "Mechanism Research", subtitle: "Mechanism Research Platform", desc: "Focused on post-translational modifications, programmed cell death, tumor immune microenvironment, and organoid-on-chip technologies.",
+      en: { name: "Mechanism Research", subtitle: "Mechanism Research Platform", desc: "Assays run to the client’s protocol for post-translational modifications, programmed cell death, the tumor immune microenvironment and organoid-on-chip models.",
         tags: ["PTM", "Lactylation / Palmitoylation", "Ferroptosis / Disulfidptosis", "Tumor Immune Microenvironment", "Organoid-on-Chip", "Phase Separation", "Glycolysis", "Cellular Senescence"] }
     },
     {
@@ -112,7 +112,6 @@ window.QCERA = {
         stats: [["1,221", "Demo Samples"], ["10,000+", "Full Scale"], ["500K", "Clinical Validation"], ["OCT/CT/MRI", "Core Modalities"]] }
     }
   ],
-  datasetPlatform: "https://ds-kb-lab.github.io/web-project/",
 
   /* 游戏分布页（/games/）：每个游戏一条，按顺序展示。
      play 是网页版所在文件夹（整个网页版导出放进去即可，正式版设置见 README）；
@@ -454,7 +453,7 @@ window.QCERA = {
       ] },
     { id: "unlocated", zh: "东北", en: "Northeast", region: "northeast", unlocated: true,
       institutions: [
-        ["大连理工大学附属医院", "Affiliated Hospital of Dalian University of Technology"]
+        ["大连理工大学附属中心医院", "Central Hospital of Dalian University of Technology"]
       ] }
   ],
 

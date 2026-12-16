@@ -13,6 +13,7 @@
 | `/platforms/` | 五大实验技术服务平台 |
 | `/equipment/` | 核心仪器设备 |
 | `/datasets/` | 核心医疗数据集 |
+| `/devices/` | 医疗器械：首款产品 Neuroboost 磁跃智盒（产品影片、工作流程、硬件、验证结果） |
 | `/followup/` | 患者随访管理系统（规划总览图仍是根目录的 `follow-up.html`） |
 | `/hospitals/` | 合作医院地图与名单 |
 | `/partners/` | 合作高校与研究机构（2026-10-30 起暂时隐藏，见下） |
@@ -24,12 +25,26 @@
 
 合作单位页目前暂时隐藏：网站上没有它的页面和入口，`/partners/` 显示 404。名单和 logo 仍保留在 `data.js` 的 `universities` 和 `university_logos/` 里。恢复方法：把页面生成脚本 `build.py`（备份在项目共享文件夹 `qcera-redesign/source/`）里的 `HIDE_PARTNERS` 改成 `False`，重新生成页面后提交，导航、页脚、首页和关于页的入口会一起回来。
 
+注意：2026-12 新增的医疗器械页 `/devices/`、导航里的“医疗器械”和各页编号（01–09）是直接改 HTML 加上的，备份的 `build.py` 里还没有。用旧的 `build.py` 重新生成页面前，要先把这些改动补进脚本，否则医疗器械页的入口会丢。
+
 ## 改内容
 
 - 平台、仪器、数据集、合作医院和合作单位都在 `assets/js/data.js`，改这一个文件即可，各页面的数量统计会自动更新。
 - 每条内容都有中文 `zh` 和英文 `en` 两份，请同步修改。页面上的固定文字在各页面 `index.html` 里，英文写在同一元素的 `data-en` 属性中。
 - 新增合作单位：把 logo 放进 `university_logos/`，再在 `data.js` 的 `universities` 里加一行。`assets/img/logos/` 里的同名 `.webp` 是压缩版，可以不加，缺少时会自动使用原图。
 - 新增合作医院：在 `data.js` 的 `cities` 里找到对应城市，把 `[中文名, 英文名]` 加进 `institutions`。新城市需要填写经纬度 `lng` / `lat`。
+
+## 公司定位与用语
+
+官网以医疗器械与医学 AI 为主业（首推 Neuroboost），实验部分只写“按客户提供的实验方案开展实验、交付原始数据”。课题设计只在实验平台页的“服务范围”说明一次：由客户自行完成，公司不提供。首页不出现“课题”。不要再加回“一体化科研服务”“科研全流程”“从课题设计到成果转化”“硕博团队”等说法。网站不再链接外部的“数据集详情平台”。
+
+## 医疗器械
+
+- 页面是 `devices/index.html`，文字直接写在页面里（中文为内容，英文在 `data-en`）。页面上的交互（影片章节跳转、短视频进入屏幕才播放、点图看大图）在 `site.js` 的 `renderDevices()`。
+- 图片在 `assets/img/neuroboost/`：`neuroboost-device.webp`、`neuroboost-design.webp` 来自 Neuroboost 产品介绍页；其余（`poster`、`chip`、`exploded`、`workflow`、`t1`、`t2`、`seg`）是从产品影片里截的画面。
+- 视频在 `assets/video/`：`neuroboost-film.mp4` 是产品影片（原片 1080p、97 MB，压成 1280×720、H.264 约 1.8 Mbps，约 25 MB）；`neuroboost-software.mp4`、`neuroboost-hardware.mp4`、`neuroboost-device.mp4` 是软件演示、硬件概念动画和实机短片。换影片时保持 H.264 + AAC 的 mp4，单个文件尽量控制在 30 MB 以内（GitHub 单文件上限 100 MB）。
+- 影片章节的时间点写在页面的 `data-seek`（秒），换影片后要一起核对。
+- 页面上的验证数字（PSNR、SSIM、Dice）都来自影片里的内部测试画面；页面底部保留了“产品概念与研发阶段、不代表注册或临床验证、暂不用于诊断”的说明，产品拿到注册证或有正式临床数据前不要删。
 
 ## 游戏
 
@@ -62,7 +77,9 @@ assets/js/site.js      页面渲染、中英切换、地图
 assets/js/fx.js        动效（光标、粒子、标题动画、首页双螺旋）
 assets/js/brand.js     logo 动效（开场动画、导航 logo、构造图、页脚、回到顶部）
 assets/fonts/          Geist 字体（本地托管，国内可正常访问）
-assets/img/            站点 logo、分享图、合作单位 logo 压缩版、游戏截图
+assets/img/            站点 logo、分享图、合作单位 logo 压缩版、游戏截图、Neuroboost 图片
+assets/video/          Neuroboost 产品影片与短视频
+devices/               医疗器械页
 assets/data/cn.svg     地图底图
 games/                 游戏网页版（每个游戏一个目录）
 pdf_images/            宣传册图片
