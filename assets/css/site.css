@@ -848,6 +848,8 @@ html:not([lang=en]) .gm-name-en{display:none}
 .nb-why-card .k,.nb-node .tc{font:400 11px/1 var(--mono);letter-spacing:.14em;color:var(--accent)}
 .nb-why-card h3{margin-top:22px;font-size:22px}
 .nb-why-card p{margin-top:10px;font-size:14.5px;line-height:1.75}
+.nb-why-card .ai-meta{margin-top:auto;padding-top:16px;font:400 12px/1.5 var(--mono);color:var(--accent)}
+a.nb-why-card{display:flex;flex-direction:column}
 @media (max-width:860px){.nb-why{grid-template-columns:1fr}}
 
 .nb-flow{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr) 56px minmax(0,1fr);align-items:stretch;margin-bottom:16px}

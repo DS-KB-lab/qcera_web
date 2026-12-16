@@ -142,7 +142,7 @@
           '<g class="qi-comet qi-ct"><path class="qi-tail a"/><path class="qi-tail b"/><path class="qi-tail c"/><circle class="qi-halo" r="34" fill="url(#qi-gt)"/><circle class="qi-core" r="3.4"/></g>' +
           '<g class="qi-comet qi-cb"><path class="qi-tail a"/><path class="qi-tail b"/><path class="qi-tail c"/><circle class="qi-halo" r="34" fill="url(#qi-gb)"/><circle class="qi-core" r="3.4"/></g>' +
           '<circle class="qi-flash" r="30"/>') +
-        '<p class="qi-cap"><span>QICHUANG ERA</span><i></i><span class="qi-cap-b">' + (en() ? 'Technology-driven medical research' : '科技驱动医学研究') + '</span></p>' +
+        '<p class="qi-cap"><span>QICHUANG ERA</span><i></i><span class="qi-cap-b">' + (en() ? 'Medical devices · AI for medicine' : '医疗器械 · AI 医学') + '</span></p>' +
         '<div class="qi-bar"><i></i></div>' +
       '</div>' +
       '<span class="qi-skip">' + (en() ? (touch ? 'Tap to skip' : 'Click to skip') : (touch ? '轻点跳过' : '点击任意处跳过')) + '</span>';
