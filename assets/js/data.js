@@ -302,6 +302,10 @@ window.QCERA = {
         ["沈阳自动化所", "Shenyang Institute of Automation, CAS"],
         ["中国医科大学附属第一医院", "The First Hospital of China Medical University"]
       ] },
+    { id: "dalian", zh: "大连", en: "Dalian", region: "northeast", lng: 121.61472, lat: 38.91400,
+      institutions: [
+        ["大连理工大学附属中心医院", "Central Hospital of Dalian University of Technology"]
+      ] },
     { id: "shanghai", zh: "上海", en: "Shanghai", region: "east", lng: 121.45806, lat: 31.22222,
       institutions: [
         ["中山医院", "Zhongshan Hospital"],
@@ -450,10 +454,6 @@ window.QCERA = {
     { id: "qujing", zh: "曲靖", en: "Qujing", region: "southwest", lng: 103.79778, lat: 25.48333,
       institutions: [
         ["云南曲靖人民医院", "Qujing People’s Hospital, Yunnan"]
-      ] },
-    { id: "unlocated", zh: "东北", en: "Northeast", region: "northeast", unlocated: true,
-      institutions: [
-        ["大连理工大学附属中心医院", "Central Hospital of Dalian University of Technology"]
       ] }
   ],
 
