@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-en="Neuroboost interactive showcase | Qichuang Era">Neuroboost 交互展厅 | 奇创纪元</title>
+<meta name="description" content="在网页里转动、拆开 Neuroboost 磁跃智盒，用滑块对比低场 MRI、AI 生成图像和 3 T 实采参考，查看 SynthSeg 脑区分割与完整产品影片。" data-en-content="Turn and take apart Neuroboost in your browser, compare low-field MRI with AI-generated images and an acquired 3 T reference, explore the SynthSeg segmentation and watch the product film.">
+<meta name="theme-color" content="#05060a">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="奇创纪元 Qichuang Era">
+<meta property="og:title" content="Neuroboost 交互展厅 | 奇创纪元">
+<meta property="og:description" content="在网页里转动、拆开 Neuroboost 磁跃智盒，用滑块对比低场 MRI、AI 生成图像和 3 T 实采参考，查看 SynthSeg 脑区分割与完整产品影片。">
+<meta property="og:image" content="https://knewlabs.ai/assets/img/neuroboost/showcase-og.jpg">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/neuroboost.css">
+<link rel="modulepreload" href="../assets/js/vendor/three-nb.min.js">
+<script>try{var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('qcera-lang');if(l==='en')document.documentElement.lang='en'}catch(e){}</script>
+<script>try{if(!sessionStorage.getItem('qc-intro')&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.setItem('qc-intro','1');document.documentElement.classList.add('qc-intro-on');self.qcIntroAt=performance.now()}}catch(e){}</script>
+</head>
+<body data-page="neuroboost">
+<a class="skip" href="#main" data-en="Skip to content">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="奇创纪元 首页" data-en-aria-label="Qichuang Era home"><img src="../assets/img/logo-light.webp" alt="奇创纪元 Qichuang Era" width="560" height="234"></a>
+    <nav class="nav" id="site-nav" aria-label="主导航" data-en-aria-label="Main">
+      <a href="../about/"><span class="nav-index">01</span><span data-en="About">关于我们</span></a>
+      <a href="../platforms/"><span class="nav-index">02</span><span data-en="AI &amp; Lab">AI 与实验</span></a>
+      <a href="../equipment/"><span class="nav-index">03</span><span data-en="Equipment">仪器设备</span></a>
+      <a href="../datasets/"><span class="nav-index">04</span><span data-en="Datasets">数据集</span></a>
+      <a href="../devices/" aria-current="true"><span class="nav-index">05</span><span data-en="Devices">医疗器械</span></a>
+      <a href="../followup/"><span class="nav-index">06</span><span data-en="Follow-up">随访平台</span></a>
+      <a href="../hospitals/"><span class="nav-index">07</span><span data-en="Hospitals">合作医院</span></a>
+      <a href="../contact/"><span class="nav-index">08</span><span data-en="Contact">联系我们</span></a>
+      <a href="../games/"><span class="nav-index">09</span><span data-en="Games">游戏分布</span></a>
+    </nav>
+    <div class="header-tools">
+      <button class="lang" id="lang-toggle" type="button" aria-label="Switch to English"><span class="lang-zh">中</span><span class="lang-sep">/</span><span class="lang-en">EN</span></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="菜单" data-en-aria-label="Menu"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<main id="main" class="nx">
+<section class="nx-hero nx-view" id="nx-hero" aria-label="Neuroboost 三维主视觉" data-en-aria-label="Neuroboost in 3D">
+  <picture class="nx-poster"><source media="(max-width: 960px)" srcset="../assets/img/neuroboost/showcase-hero-m.webp" width="780" height="874"><img src="../assets/img/neuroboost/showcase-hero.webp" alt="" width="1600" height="980" fetchpriority="high" decoding="async"></picture>
+  <canvas data-cursor="DRAG" aria-hidden="true"></canvas>
+  <div class="wrap nx-hero-copy">
+    <p class="crumbs"><a href="../">QCERA</a><span class="sep"></span><a href="../devices/">DEVICES</a><span class="sep"></span><span class="here">NEUROBOOST</span></p>
+    <h1><span data-en="Low-field MRI.">低场 MRI，</span><em data-en="Look closer.">近一点看。</em></h1>
+    <div class="nx-hero-body">
+      <p class="lead" data-en="Neuroboost is an edge-AI box for MRI. Here you can turn it, take it apart, then drag a slider across a real low-field scan and see what the AI changes.">Neuroboost 磁跃智盒，是接在 MRI 扫描仪和 PACS 之间的边缘 AI 计算盒。在这里，你可以转动它、拆开它，再拖动滑块，看 AI 给一张低场 MRI 带来了什么变化。</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#compare"><span data-en="Compare the scans">对比影像</span><span class="arr" aria-hidden="true">↓</span></a>
+        <a class="btn" href="#teardown"><span data-en="Take it apart">拆开看看</span><span class="arr" aria-hidden="true">↓</span></a>
+      </div>
+      <p class="nb-status" data-en="In research and development. Not yet registered as a medical device, and not for diagnostic use.">研发阶段产品，尚未取得医疗器械注册证，不用于临床诊断。</p>
+    </div>
+  </div>
+</section>
+
+<nav class="nx-nav" id="nx-nav" aria-label="本页内容" data-en-aria-label="On this page"><div class="nx-nav-in">
+  <a href="#teardown" data-en="Take it apart">拆解</a>
+  <a href="#compare" data-en="Compare">影像对比</a>
+  <a href="#segmentation" data-en="Segmentation">脑区分割</a>
+  <a href="#workflow" data-en="Workflow">接入流程</a>
+  <a href="#film" data-en="Film">产品影片</a>
+</div></nav>
+
+<section class="section nx-section" id="teardown">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="eyebrow" data-en="Take it apart">Take it apart</span>
+        <h2><span data-en="Open the box, ">把盒子拆开，</span><em data-en="part by part">一件一件看</em></h2></div>
+      <p class="reveal" data-en="Drag to turn it, pull the slider to open and close it, or pick a part to look at it on its own. The inside is an illustrative reference layout, not a teardown of a finished unit.">拖动可以旋转，推动滑块可以拆开或合上，点某个部件可以单独看它。内部结构是参考架构示意，不是量产实机的拆解。</p>
+    </div>
+  </div>
+  <div class="nx-wide reveal">
+    <div class="card nx-card nx-viewer">
+      <div class="nx-view" id="nx-viewer">
+        <img class="nx-poster" src="../assets/img/neuroboost/showcase-teardown.webp" alt="Neuroboost 拆解图：上盖、风扇、散热模组、主板、底壳与前后面板" data-en-alt="Neuroboost taken apart: lid, blowers, thermal module, board, base and end panels" width="1358" height="745" loading="lazy" decoding="async">
+        <canvas tabindex="0" role="img" data-cursor="DRAG" aria-label="Neuroboost 三维模型。拖动或用方向键旋转，加号减号缩放。" data-en-aria-label="Neuroboost 3D model. Drag or use the arrow keys to turn it, plus and minus to zoom."></canvas>
+        <div class="nx-dots"></div>
+        <p class="nx-load"><span data-en="Loading the model">正在载入模型</span> <b>0%</b></p>
+        <div class="nx-tools">
+          <button class="nx-ib" type="button" data-zoom="in" aria-label="放大" data-en-aria-label="Zoom in"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></button>
+          <button class="nx-ib" type="button" data-zoom="out" aria-label="缩小" data-en-aria-label="Zoom out"><svg viewBox="0 0 20 20"><path d="M4 10h12"/></svg></button>
+          <button class="nx-ib" type="button" id="nx-home" aria-label="回到初始视角" data-en-aria-label="Reset view"><svg viewBox="0 0 20 20"><path d="M4.2 8.2A6.2 6.2 0 1 1 3.8 11M4 4.2v4.2h4.2"/></svg></button>
+          <button class="nx-ib" type="button" data-full aria-pressed="false" aria-label="全屏查看" data-en-aria-label="Full screen"><svg viewBox="0 0 20 20"><path class="in" d="M4 8V4h4M12 4h4v4M16 12v4h-4M8 16H4v-4"/><path class="out" d="M8 4v4H4M16 8h-4V4M12 16v-4h4M4 12h4v4"/></svg></button>
+        </div>
+        <p class="nx-hint"><span class="m" data-en="Drag to turn · Ctrl/⌘ + scroll to zoom · double-click to reset">拖动旋转 · Ctrl/⌘ + 滚轮缩放 · 双击复位</span><span class="t" data-en="Swipe sideways to turn · pinch to zoom">左右滑动旋转 · 双指缩放</span></p>
+      </div>
+      <div class="nx-side">
+        <ol class="nx-parts" id="nx-parts" aria-label="部件" data-en-aria-label="Parts"></ol>
+        <div class="nx-info" id="nx-info"><div aria-live="polite"><h3></h3><p></p></div><button class="nx-back" type="button" hidden><span aria-hidden="true">← </span><span data-en="Back to the whole unit">回到整机</span></button></div>
+      </div>
+      <div class="nx-bar">
+        <button class="nx-play" id="nx-play" type="button" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-play" d="M6.5 4.2v11.6L16 10z"/><path class="i-pause" d="M6 4.5h2.8v11H6zM11.2 4.5H14v11h-2.8z"/></svg><span data-en="Play assembly">播放拆装动画</span></button>
+        <button class="nx-tg" id="nx-spin" type="button" aria-pressed="true"><i></i><span data-en="Auto-rotate">自动旋转</span></button>
+        <label class="nx-slide"><span data-en="Closed">合上</span><input class="nx-range" id="nx-explode" type="range" min="0" max="1000" value="1000" aria-label="拆解程度" data-en-aria-label="How far the parts are apart"><span data-en="Open">拆开</span></label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section nx-section" id="compare">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="eyebrow" data-en="Compare">Compare</span>
+        <h2><span data-en="Same slice, ">同一层切片，</span><em data-en="before and after">拖动对比</em></h2></div>
+      <p class="reveal" data-en="The input is a 50 or 64 mT low-field scan. The output is generated by FieldWorld v4.4 to look like a 3 T image. The acquired 3 T reference is a separate real scan of the same person.">输入是 50 或 64 mT 的低场扫描，输出由 FieldWorld v4.4 生成，目标是接近 3 T 图像的样子。“3 T 实采”是同一个人另外做的一次真实扫描，用来核对。</p>
+    </div>
+  </div>
+  <div class="nx-wide reveal">
+    <div class="card nx-card nx-lab">
+      <div class="nx-view" id="nx-lab">
+        <img class="nx-poster" src="../assets/img/neuroboost/showcase-compare.webp" alt="64 mT T2 同一层切片：左半为低场输入，右半为 AI 生成" data-en-alt="One 64 mT T2 slice: low-field input on the left, AI-generated on the right" width="1022" height="764" loading="lazy" decoding="async">
+        <canvas data-cursor="DRAG" role="img" aria-label="MRI 对比图像" data-en-aria-label="MRI comparison"></canvas>
+        <div class="nx-divider" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="左右图像的分隔线" data-en-aria-label="Divider between the two images"><i><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M6 1 1 6l5 5M18 1l5 5-5 5"/></svg></i></div>
+        <div class="nx-cross" hidden aria-hidden="true"><i></i><i></i><i></i></div>
+        <span class="nx-lab-title">64 mT · T2</span>
+        <span class="nx-tag"></span><span class="nx-tag"></span><span class="nx-tag"></span>
+        <p class="nx-load"><span data-en="Loading images">正在载入影像</span> <b>0%</b></p>
+        <p class="nx-wait"><span data-en="Loading the full volume">正在载入整套体数据</span> <b>0%</b></p>
+        <div class="nx-tools">
+          <button class="nx-ib" type="button" data-full aria-pressed="false" aria-label="全屏查看" data-en-aria-label="Full screen"><svg viewBox="0 0 20 20"><path class="in" d="M4 8V4h4M12 4h4v4M16 12v4h-4M8 16H4v-4"/><path class="out" d="M8 4v4H4M16 8h-4V4M12 16v-4h4M4 12h4v4"/></svg></button>
+        </div>
+      </div>
+      <div class="nx-panel" id="nx-lab-panel">
+        <div class="nx-f"><h3 data-en="Sequence">影像序列</h3>
+          <div class="nx-seqs">
+            <button type="button" data-seq="t2" aria-pressed="true"><strong>T2</strong><small>64 mT</small></button>
+            <button type="button" data-seq="t1" aria-pressed="false"><strong>T1</strong><small>50 mT</small></button>
+            <button type="button" data-seq="flair" aria-pressed="false"><strong>FLAIR</strong><small>50 mT</small></button>
+            <button type="button" data-seq="vol" aria-pressed="false"><strong data-en="Whole brain">全脑</strong><small data-en="T2 volume">T2 逐层</small></button>
+          </div></div>
+        <div class="nx-f" id="nx-planes" hidden><h3><span data-en="Slice">层面</span><output id="nx-slice-n"></output></h3>
+          <div class="nx-seg"><button type="button" data-plane="axial" aria-pressed="true" data-en="Axial">横断面</button><button type="button" data-plane="coronal" aria-pressed="false" data-en="Coronal">冠状面</button><button type="button" data-plane="sagittal" aria-pressed="false" data-en="Sagittal">矢状面</button></div>
+          <input class="nx-range" id="nx-slice" type="range" min="0" max="142" value="76" aria-label="切片位置" data-en-aria-label="Slice position"></div>
+        <div class="nx-f"><h3 data-en="View">看法</h3>
+          <div class="nx-seg"><button type="button" data-mode="wipe" aria-pressed="true" data-en="Slider">滑动对比</button><button type="button" data-mode="grid" aria-pressed="false" data-en="Side by side">并排同步</button></div></div>
+        <div class="nx-f" id="nx-sides">
+          <h3 data-en="Left image">左侧图像</h3>
+          <div class="nx-seg"><button type="button" data-side="left" data-src="input" data-en="Low-field">低场输入</button><button type="button" data-side="left" data-src="ai" data-en="AI">AI 生成</button><button type="button" data-side="left" data-src="ref" data-en="3 T">3 T 实采</button></div>
+          <h3 data-en="Right image">右侧图像</h3>
+          <div class="nx-seg"><button type="button" data-side="right" data-src="input" data-en="Low-field">低场输入</button><button type="button" data-side="right" data-src="ai" data-en="AI">AI 生成</button><button type="button" data-side="right" data-src="ref" data-en="3 T">3 T 实采</button></div></div>
+        <div class="nx-f"><h3><span data-en="Zoom">放大</span><output id="nx-zoom-n">1.0×</output></h3>
+          <div class="nx-seg"><button type="button" data-zoomto="1" aria-pressed="true" data-en="Whole">整图</button><button type="button" data-zoomto="2.5" aria-pressed="false" data-en="2.5× detail">2.5× 细节</button><button type="button" data-zoomto="4" aria-pressed="false">4×</button></div></div>
+        <p class="nx-note" id="nx-lab-note" aria-live="polite"></p>
+      </div>
+    </div>
+    <p class="nx-fine" data-en="Research examples from the validation set. Every view in a comparison uses the same position, crop, display window and interpolation. The AI image is generated and is not a measured 3 T scan.">以上为验证集中的研究示例。同一组对比使用相同的位置、裁切、显示窗口和插值方式。AI 图像是生成结果，不等于实际扫描得到的 3 T 图像。</p>
+  </div>
+  <div class="wrap">
+    <div class="card nx-score reveal">
+      <div class="nx-score-head"><h3 data-en="How close to the real 3 T scan?">和真实 3 T 图像有多接近？</h3>
+        <p data-en="Averages over 110 image pairs in our internal test set. The examples above come from a separate validation set and are not among the 110.">公司内部测试集 110 对图像的平均值。上面展示的例子来自单独的验证集，不在这 110 对之内。</p></div>
+      <dl>
+        <div style="--a:.462;--b:.763"><dt><strong data-en="Structural similarity (SSIM)">结构相似度 SSIM</strong><small data-en="0 to 1, closer to 1 is more alike">0 到 1，越接近 1 越像</small></dt><dd><span class="a">0.462</span><i aria-hidden="true"></i><span class="b">0.763</span></dd></div>
+        <div style="--a:.436;--b:.645"><dt><strong data-en="Peak signal-to-noise ratio (PSNR)">峰值信噪比 PSNR</strong><small data-en="In dB, higher is closer; bar drawn to 30 dB">单位 dB，越高越接近；横条按 30 dB 绘制</small></dt><dd><span class="a">13.08</span><i aria-hidden="true"></i><span class="b">19.34</span></dd></div>
+      </dl>
+      <p class="nx-key"><span class="k-in" data-en="Low-field input">低场输入</span><span class="k-ai" data-en="AI-generated">AI 生成</span><span class="k-note" data-en="Image similarity only. It does not measure diagnostic accuracy.">只衡量图像相似程度，不代表诊断准确率。</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="section nx-section" id="segmentation">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="eyebrow">SynthSeg</span>
+        <h2><span data-en="Every region, ">每个脑区，</span><em data-en="on its own">都能单独看</em></h2></div>
+      <p class="reveal" data-en="SynthSeg 2.0, an independent open tool, labelled the AI-generated T2 volume. Move the cut up and down, or pick a region to find it in both views.">用独立的开源工具 SynthSeg 2.0，给 AI 生成的 T2 图像标出各个脑区。上下移动切面，或点选一个脑区，两边会同时定位。</p>
+    </div>
+  </div>
+  <div class="nx-wide reveal">
+    <div class="card nx-card nx-segm">
+      <div class="nx-view nx-seg3d" id="nx-seg3d">
+        <img class="nx-poster" src="../assets/img/neuroboost/showcase-seg.webp" alt="三维脑模型被切开，切面上是带分割颜色的 MRI，橙色为侧脑室" data-en-alt="A 3D brain cut open to show a colour-labelled MRI slice, with the lateral ventricles in orange" width="768" height="647" loading="lazy" decoding="async">
+        <canvas tabindex="0" role="img" data-cursor="DRAG" aria-label="三维脑区模型。拖动或用方向键旋转。" data-en-aria-label="3D brain regions. Drag or use the arrow keys to turn."></canvas>
+        <p class="nx-load"><span data-en="Loading volume data">正在载入体数据</span> <b>0%</b></p>
+        <div class="nx-tools"><button class="nx-ib" type="button" data-full aria-pressed="false" aria-label="全屏查看" data-en-aria-label="Full screen"><svg viewBox="0 0 20 20"><path class="in" d="M4 8V4h4M12 4h4v4M16 12v4h-4M8 16H4v-4"/><path class="out" d="M8 4v4H4M16 8h-4V4M12 16v-4h4M4 12h4v4"/></svg></button></div>
+      </div>
+      <div class="nx-view nx-seg2d" id="nx-seg2d">
+        <canvas role="img" aria-label="当前切面的分割图" data-en-aria-label="Segmentation of the current slice"></canvas>
+        <span class="nx-lab-title" data-en="64 mT · T2 · AI-generated">64 mT · T2 · AI 生成</span>
+        <span class="nx-tip" hidden></span>
+      </div>
+      <div class="nx-seg-ctl">
+        <label class="nx-slide"><span data-en="Cut height">切面高度</span><input class="nx-range" id="nx-seg-z" type="range" min="0" max="142" value="76"><output id="nx-seg-n"></output></label>
+        <label class="nx-slide nx-slide-s"><span data-en="Colour">颜色浓度</span><input class="nx-range" id="nx-seg-a" type="range" min="0" max="100" value="85"></label>
+        <button class="nx-tg" id="nx-seg-clear" type="button" hidden><span data-en="Show all">显示全部</span></button>
+      </div>
+      <ul class="nx-legend" id="nx-legend" aria-label="脑区" data-en-aria-label="Regions"></ul>
+    </div>
+    <p class="nx-fine" data-en="One validation example. The 3D surfaces are lightly smoothed for display; slice colours come from the original labels, with smoothed borders. For illustration, not for measurement or diagnosis.">单个验证例的结果。三维表面为展示做了轻微平滑，切面颜色来自原始标签，边缘做了平滑显示。仅作演示，不用于测量或诊断。</p>
+  </div>
+</section>
+
+<section class="section nx-section" id="workflow">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="eyebrow">Workflow</span>
+        <h2><span data-en="From the scanner ">从扫描仪，</span><em data-en="to the reading room">到医生的屏幕</em></h2></div>
+      <p class="reveal" data-en="Neuroboost is designed to sit between the MRI scanner and PACS. Images are processed on the box, inside the hospital network. This is a concept scene, and the objects are not to scale.">Neuroboost 按接在 MRI 扫描仪和 PACS 之间来设计，图像在院内这台盒子上处理。下面是概念示意场景，物体大小不按比例。</p>
+    </div>
+  </div>
+  <div class="nx-wide reveal">
+    <div class="card nx-card nx-flowcard">
+      <div class="nx-view" id="nx-flow">
+        <img class="nx-poster" src="../assets/img/neuroboost/showcase-workflow.webp" alt="MRI 扫描仪、Neuroboost 和阅片工作站由一条光线相连" data-en-alt="An MRI scanner, Neuroboost and a reading workstation joined by a line of light" width="1358" height="529" loading="lazy" decoding="async">
+        <canvas tabindex="0" role="img" data-cursor="DRAG" aria-label="接入流程三维场景，拖动旋转" data-en-aria-label="Workflow scene in 3D, drag to turn"></canvas>
+        <p class="nx-load"><span data-en="Loading the scene">正在载入场景</span> <b>0%</b></p>
+      </div>
+      <div class="nx-steps">
+        <button type="button" data-step="0" aria-pressed="false"><strong data-en="Scan">扫描</strong><span data-en="A low-field or portable scanner acquires the images as usual.">低场或便携式 MRI 照常完成扫描。</span></button>
+        <button type="button" data-step="1" aria-pressed="false"><strong data-en="Enhance">增强</strong><span data-en="FieldWorld runs on the box and produces the enhanced series.">FieldWorld 在盒子里运行，生成增强后的序列。</span></button>
+        <button type="button" data-step="2" aria-pressed="false"><strong data-en="Read">阅片</strong><span data-en="The original and enhanced series appear side by side in PACS.">原始序列和增强序列一起出现在 PACS 里。</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section nx-section" id="film">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="eyebrow">Film</span>
+        <h2><span data-en="One film, ">一支影片，</span><em data-en="66 seconds">66 秒看完</em></h2></div>
+      <p class="reveal" data-en="Best with sound. Click a chapter to jump to it, or use the button beside it to go back and try it yourself.">建议打开声音观看。点章节可以直接跳转；想自己动手试，点章节右边的按钮回到对应位置。</p>
+    </div>
+    <div class="nx-film">
+      <div class="nx-screen reveal">
+        <video id="nx-video" playsinline preload="none" poster="../assets/img/neuroboost/showcase-film.webp" width="1080" height="1920">
+          <source src="../assets/video/neuroboost-prism-720.mp4" type="video/mp4" media="(max-width: 900px)">
+          <source src="../assets/video/neuroboost-prism.mp4" type="video/mp4">
+        </video>
+        <button class="nx-film-play" id="nx-film-play" type="button" aria-label="播放影片" data-en-aria-label="Play the film"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 4.2v11.6L16 10z"/></svg></button>
+      </div>
+      <ol class="nx-chapters reveal" aria-label="影片章节" data-en-aria-label="Film chapters">
+        <li><button type="button" data-seek="0"><span class="tc">00:00</span><strong data-en="Look closer">近一点看</strong><small data-en="One slice of a 64 mT T2 scan">从一张 64 mT T2 切片开始</small></button></li>
+        <li><button type="button" data-seek="6.4"><span class="tc">00:06</span><strong data-en="Meet Neuroboost">认识 Neuroboost</strong><small data-en="The box in full">整机外观</small></button></li>
+        <li><button type="button" data-seek="9.07"><span class="tc">00:09</span><strong data-en="Inside">拆开机身</strong><small data-en="Blowers, GB10 and board">风扇、GB10 与主板</small></button><a href="#teardown" data-en="Try it">去拆解</a></li>
+        <li><button type="button" data-seek="21.33"><span class="tc">00:21</span><strong data-en="Scanner to PACS">从扫描仪到 PACS</strong><small data-en="Where it sits in the hospital">在医院里的位置</small></button><a href="#workflow" data-en="Try it">看流程</a></li>
+        <li><button type="button" data-seek="27.73"><span class="tc">00:27</span><strong data-en="Three sequences">三种序列对比</strong><small>FLAIR · T1 · T2</small></button><a href="#compare" data-open-seq="flair" data-en="Try it">去对比</a></li>
+        <li><button type="button" data-seek="41.6"><span class="tc">00:41</span><strong data-en="Against a real 3 T scan">和 3 T 实采放在一起</strong><small data-en="Three views of one slice">同一层的三张图</small></button><a href="#compare" data-open-seq="t2" data-en="Try it">去对比</a></li>
+        <li><button type="button" data-seek="50.13"><span class="tc">00:50</span><strong data-en="SynthSeg and the ventricles">SynthSeg 与侧脑室</strong><small data-en="From coloured slice to 3D">从彩色切片到立体形态</small></button><a href="#segmentation" data-en="Try it">去看脑区</a></li>
+        <li><button type="button" data-seek="57.6"><span class="tc">00:57</span><strong data-en="Neuroboost">回到整机</strong><small data-en="Back to where it began">首尾相接</small></button></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="card cta-band reveal">
+      <span class="eyebrow" data-en="Work with us">Work with us</span>
+      <h2 style="margin-top:18px"><span data-en="Looking for ">寻找</span><em data-en="clinical and research partners">临床与科研合作伙伴</em></h2>
+      <p data-en="We welcome hospitals with low-field or portable MRI, imaging researchers and industry partners to evaluate Neuroboost with us.">欢迎拥有低场或便携式 MRI 的医院、影像科研团队和产业伙伴，与我们一起评估和打磨 Neuroboost。</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:kangkang@qceratech.cn?subject=Neuroboost"><span data-en="E-mail about Neuroboost">来信咨询 Neuroboost</span><span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn" href="../devices/#validation"><span data-en="See all research results">查看全部验证结果</span><span class="arr" aria-hidden="true">→</span></a>
+      </div>
+      <p class="nb-disclaimer" data-en="Neuroboost is a product concept in research and development. The 3D models are design visualisations with an illustrative interior; the images, segmentation and figures are internal research results. Nothing here is regulatory approval or clinical performance validation, and the product is not for diagnostic use.">Neuroboost 目前处于产品概念与研发阶段。三维模型为设计可视化，内部结构为示意；影像、分割和数据均为内部研究结果，不代表已获得医疗器械注册或临床性能验证，产品暂不用于临床诊断。</p>
+    </div>
+  </div>
+</section>
+<nav class="wrap pager" aria-label="翻页" data-en-aria-label="Pagination"><a class="card prev" href="../devices/"><small><span data-en="Back to">返回</span> · 05</small><strong><span class="arr">←</span> <span data-en="Devices">医疗器械</span></strong></a><a class="card next" href="../followup/"><small><span data-en="Next">下一页</span> · 06</small><strong><span data-en="Follow-up">随访平台</span> <span class="arr">→</span></strong></a></nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="../assets/img/logo-light.webp" alt="奇创纪元 Qichuang Era" width="560" height="234" loading="lazy">
+        <p><strong>北京奇创纪元科技有限公司</strong>Beijing Qichuang Era Technology Co., Ltd</p>
+        <p class="footer-mail"><span data-en="For collaboration: ">合作请联系：</span><a class="link" href="mailto:kangkang@qceratech.cn">kangkang@qceratech.cn</a></p>
+      </div>
+      <nav class="footer-col" aria-label="产品与服务" data-en-aria-label="Products &amp; services">
+        <h4 data-en="Products &amp; services">产品与服务</h4>
+        <a href="../devices/"><span data-en="Neuroboost device">医疗器械 Neuroboost</span></a>
+        <a href="../platforms/"><span data-en="AI &amp; Lab">AI 与实验</span></a>
+        <a href="../equipment/"><span data-en="Equipment">仪器设备</span></a>
+        <a href="../datasets/"><span data-en="Datasets">核心数据集</span></a>
+        <a href="../followup/"><span data-en="Follow-up platform">随访平台</span></a>
+      </nav>
+      <nav class="footer-col" aria-label="合作网络" data-en-aria-label="Network">
+        <h4 data-en="Network">合作网络</h4>
+        <a href="../hospitals/"><span data-en="Hospitals">合作医院</span></a>
+      </nav>
+      <nav class="footer-col" aria-label="公司" data-en-aria-label="Company">
+        <h4 data-en="Company">公司</h4>
+        <a href="../"><span data-en="Home">首页</span></a>
+        <a href="../about/"><span data-en="About">关于我们</span></a>
+        <a href="../games/"><span data-en="Games">游戏分布</span></a>
+        <a href="../contact/"><span data-en="Contact">联系我们</span></a>
+      </nav>
+    </div>
+    <div class="footer-base">
+      <span data-en="© 2026 Beijing Qichuang Era Technology Co., Ltd. All rights reserved.">© 2026 北京奇创纪元科技有限公司 版权所有</span>
+      <span>BEIJING · UTC+8 · <span class="clock" data-clock>--:--:--</span></span>
+    </div>
+  </div>
+  <div class="footer-word" aria-hidden="true">QICHUANG ERA</div>
+</footer>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/fx.js"></script>
+<script src="../assets/js/brand.js"></script>
+<script type="module" src="../assets/js/neuroboost.js"></script>
+</body>
+</html>

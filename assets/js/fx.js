@@ -127,7 +127,7 @@
   var dot = make('div', 'cur-dot'), ring = make('div', 'cur-ring'), cross = make('div', 'cur-cross'), readout = make('div', 'cur-read');
   for (var ci = 0; ci < 4; ci++) ring.appendChild(document.createElement('i'));
   var rp = { x: -100, y: -100, w: 36, h: 36 };
-  var lockEl = null, lastRead = '';
+  var lockEl = null, lastRead = '', stageVerb = '';
   var TARGETS = 'a,button,[role=button],summary,label[for],select';
   function p4(n) { return String(Math.max(0, Math.round(n))).padStart(4, '0'); }
   function cursorOn() { return fine() && !reduced(); }
@@ -157,6 +157,7 @@
       else if (lockEl.matches('.eq-card,.gm-shot,[data-pf]')) verb = '⤢ ZOOM';
       else verb = '◆ ACTION';
     }
+    else if (stageVerb) verb = '↻ ' + stageVerb; // canvases with data-cursor (the Neuroboost showcase)
     var text = (verb ? '<em>' + verb + '</em><br>' : '') + 'X ' + p4(mouse.x) + '  Y ' + p4(mouse.y);
     if (text !== lastRead) { readout.innerHTML = text; lastRead = text; }
   }
@@ -182,6 +183,8 @@
     if (!mouse.active) { mouse.active = true; rp.x = mouse.x - 18; rp.y = mouse.y - 18; syncCursor(); }
     if (cursorOn()) { trail.push({ x: mouse.x, y: mouse.y, life: 1 }); if (trail.length > 18) trail.shift(); }
     var tg = cursorOn() && e.target.closest ? e.target.closest(TARGETS) : null;
+    var sg = e.target.closest ? e.target.closest('[data-cursor]') : null;
+    stageVerb = sg ? sg.getAttribute('data-cursor') : '';
     if (tg !== lockEl) { lockEl = tg; ring.classList.toggle('is-lock', !!tg); }
     kick();
   }, { passive: true });
@@ -192,7 +195,7 @@
   addEventListener('blur', function () { mouse.active = false; syncCursor(); });
   addEventListener('pointerdown', function (e) {
     ring.classList.add('is-down');
-    if (reduced()) return;
+    if (reduced() || (e.target.closest && e.target.closest('.nx-view'))) return;
     shock(e.clientX, e.clientY, e.pointerType === 'touch' || !fine());
     kick();
   }, { passive: true });

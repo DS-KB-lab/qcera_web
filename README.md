@@ -14,6 +14,7 @@
 | `/equipment/` | 核心仪器设备 |
 | `/datasets/` | 核心医疗数据集 |
 | `/devices/` | 医疗器械：首款产品 Neuroboost 磁跃智盒（产品影片、工作流程、硬件、验证结果） |
+| `/neuroboost/` | Neuroboost 交互展厅（医疗器械页的子页）：可拆解的三维模型、MRI 滑动对比、SynthSeg 脑区分割、接入流程、66 秒影片 |
 | `/followup/` | 患者随访管理系统（规划总览图仍是根目录的 `follow-up.html`） |
 | `/hospitals/` | 合作医院地图与名单 |
 | `/partners/` | 合作高校与研究机构（2026-10-30 起暂时隐藏，见下） |
@@ -46,6 +47,18 @@
 - 影片章节的时间点写在页面的 `data-seek`（秒），换影片后要一起核对。
 - 页面上的验证数字（PSNR、SSIM、Dice）都来自影片里的内部测试画面；页面底部保留了“产品概念与研发阶段、不代表注册或临床验证、暂不用于诊断”的说明，产品拿到注册证或有正式临床数据前不要删。
 
+## Neuroboost 交互展厅
+
+- 页面是 `neuroboost/index.html`，文字写法和其他页一样（中文为内容，英文在 `data-en`）。会随操作变化的文字（部件说明、序列提示、脑区名称）在 `assets/js/neuroboost.js` 的 `PARTS`、`SEQ`、`REGIONS` 三张表里，每条都是 `[中文, English]`。样式在 `assets/css/neuroboost.css`，只在这一页加载。
+- 入口：首页首屏的“交互展厅”按钮，医疗器械页首屏按钮和紧接着的入口卡片。导航和页码（01–09）没有变。
+- 素材来自 `Neuroboost-Prism-Source.zip`，都做了网页版压缩：`assets/models/neuroboost/` 里 `device.glb`（整机，按上盖、风扇、散热、主板、前后面板、底壳分件）、`cast.glb`（影片里的切片脑模型）、`structures.glb`（由 SynthSeg 标签生成的脑区表面，做过轻微平滑）、`clinic.glb`（扫描仪和阅片工作站）；`assets/data/neuroboost/` 里 `sequences.bin`（FLAIR、T1、T2 各一层，含低场输入、AI 生成、3 T 实采）、`t2-volume.bin`（T2 整套体数据，输入和 AI 生成）、`t2-labels.bin`（分割标签）。影像数据是无损压缩，解出来和源文件逐字节一致。
+- 3 T 实采参考只有单层，所以“全脑”模式只比较输入和生成图。T1 三幅图统一乘 1.5 的显示增益，和影片一致，页面上有说明。
+- 影片是竖版 `assets/video/neuroboost-prism.mp4`（1080×1920）和手机用的 `neuroboost-prism-720.mp4`。换影片时，一起核对页面里章节按钮的 `data-seek`（秒）。
+- 三维部分用 `assets/js/vendor/three-nb.min.js`（three.js r187、GLTFLoader、meshopt 解码器、fflate，均为 MIT 许可，已裁剪并放在本站，不依赖外部 CDN）。需要 WebGL 2，不支持时自动显示静态图。
+- 配色含义固定：蓝色是低场输入，橙色是 AI 生成，白色是 3 T 实采。
+- 页面上“参考架构示意”“生成结果不等于实际扫描”“不代表诊断准确率”“不用于临床诊断”这几处说明不要删。本页影像来自研究数据，对外发布前要确认影像和衍生内容可以公开使用。
+- 本页用了 ES 模块，不能直接双击 HTML 打开，请用下面的本地预览方式。
+
 ## 游戏
 
 - 游戏列表在 `data.js` 的 `games` 里，每个游戏一项：介绍文字、数字亮点、截图和试玩地址 `play`。加一项就会多一个游戏板块，首页上的游戏数量也会跟着变。
@@ -77,10 +90,16 @@ assets/js/data.js      全部内容数据
 assets/js/site.js      页面渲染、中英切换、地图
 assets/js/fx.js        动效（光标、粒子、标题动画、首页双螺旋）
 assets/js/brand.js     logo 动效（开场动画、导航 logo、构造图、页脚、回到顶部）
+assets/js/neuroboost.js  Neuroboost 交互展厅（三维、影像对比、分割）
+assets/css/neuroboost.css  交互展厅样式
+assets/js/vendor/      交互展厅用的三维库（本地托管）
+assets/models/         交互展厅的三维模型
+assets/data/neuroboost/  交互展厅的影像数据
 assets/fonts/          Geist 字体（本地托管，国内可正常访问）
 assets/img/            站点 logo、分享图、合作单位 logo 压缩版、游戏截图、Neuroboost 图片
-assets/video/          Neuroboost 产品影片与短视频
+assets/video/          Neuroboost 产品影片与短视频（prism 开头的是交互展厅的竖版影片）
 devices/               医疗器械页
+neuroboost/            Neuroboost 交互展厅
 assets/data/cn.svg     地图底图
 games/                 游戏网页版（每个游戏一个目录）
 pdf_images/            宣传册图片
